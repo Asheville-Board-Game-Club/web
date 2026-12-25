@@ -1,9 +1,9 @@
 import type { LocalDateTime } from './asheville-clock';
-import { formatLongDate, formatShortDate, type CalendarDate } from './calendar-date';
+import { formatLongDate, formatShortDate } from './calendar-date';
 import type { MapImage, Meetup, MeetupLocation, MeetupsData, SpecialEvent } from './meetup';
 import { specialEventId } from './special-event-id';
 import { formatTime } from './time-of-day';
-import { hasPassed, isTentative, remainingDates } from './upcoming-meetups';
+import { hasPassed, remainingDates } from './upcoming-meetups';
 
 // Enough for element text and double-quoted attributes, which is all this file produces.
 const HTML_ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '"': '&quot;' };
@@ -11,20 +11,6 @@ const HTML_ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '"': '
 // The JSON is edited by hand, so treat every value as text rather than markup.
 export function escapeHtml(text: string): string {
   return text.replace(/[&<"]/g, (character) => HTML_ESCAPES[character] ?? character);
-}
-
-const NEWSLETTER_SIGNUP_URL = '/newsletter/signup/';
-
-// AIDEV-NOTE: The note opens on hover and on focus (CSS :focus-within), so taps and keyboards reach it, and its link.
-/** A Tentative stamp with an explanatory note, after a leading space, while the meetup is still tentative; otherwise nothing. */
-export function renderTentativeStamp(meetup: Meetup, today: CalendarDate): string {
-  if (!isTentative(meetup, today)) {
-    return '';
-  }
-  const note =
-    `This meetup is subject to being rescheduled. It should be confirmed by ${escapeHtml(formatLongDate(meetup['tentative-until']))}. ` +
-    `Join our <a href="${NEWSLETTER_SIGNUP_URL}">mailing list</a> to keep up to date.`;
-  return ` <span class="tentative"><span class="tentative-stamp" tabindex="0">Tentative</span><span class="tentative-note">${note}</span></span>`;
 }
 
 export function describeSchedule(meetup: Meetup): string {
@@ -94,7 +80,7 @@ export function renderMeetupCard(meetup: Meetup, events: SpecialEvent[], now: Lo
   const map = location['map-image'] ? renderMap(location['map-image'], location['map-url']) : '';
   return (
     `<section class="card" id="${escapeHtml(meetup.id)}">` +
-    `<h2>${escapeHtml(meetup.title)}${renderTentativeStamp(meetup, now.date)}</h2>` +
+    `<h2>${escapeHtml(meetup.title)}</h2>` +
     `<p><strong>${escapeHtml(describeSchedule(meetup))}</strong></p>` +
     `<div class="location">${renderAddress(location)}${map}</div>` +
     renderNotes(meetup.notes) +
