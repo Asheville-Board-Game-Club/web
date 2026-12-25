@@ -94,6 +94,17 @@
       },
       "background-color": "#223242",
       "text-color": "#eadcc6"
+    },
+    {
+      "name": "Play to Win - Punct",
+      "dates": ["2027-01-06", "2027-01-09", "2027-01-13", "2027-01-20", "2027-01-27", "2027-02-03", "2027-02-10"],
+      "description": "Play Punct! Each play (up to 3) earns you a chance to win a copy of your very own. Thanks Rio Grande Games for donating our prizes.",
+      "image": {
+        "src": "/img/events/play-to-win.svg",
+        "alt": "A meeple holding an entry ticket"
+      },
+      "background-color": "#223242",
+      "text-color": "#eadcc6"
     }
   ]
 }
